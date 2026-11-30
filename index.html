@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بنك الحظ</title>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efe9db;--panel:#f8f3e6;--tile:#f4eedf;--ink:#2f3b38;--mute:#78837e;--line:#d6cdb9;--acc:#3f7d6e;--onacc:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c2524;--panel:#26312f;--tile:#2b3735;--ink:#e3dfd2;--mute:#97a39d;--line:#3b4845;--acc:#6fb3a1;--onacc:#14201d}}
+:root[data-theme="dark"]{--bg:#1c2524;--panel:#26312f;--tile:#2b3735;--ink:#e3dfd2;--mute:#97a39d;--line:#3b4845;--acc:#6fb3a1;--onacc:#14201d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Readex Pro","Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
+main{max-width:600px;margin:0 auto;padding:14px}
+h1,h2{font-weight:600;margin:.2em 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px}
+.m{color:var(--mute);margin:.3em 0;font-size:14px}
+input{font:inherit;width:100%;box-sizing:border-box;padding:10px 12px;margin:6px 0;border-radius:10px;border:1px solid var(--line);background:var(--tile);color:var(--ink)}
+button{font:inherit;background:var(--acc);color:var(--onacc);border:0;border-radius:10px;padding:9px 16px;cursor:pointer;margin:4px 2px}
+button.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.b{display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);direction:ltr;width:100%;aspect-ratio:1;gap:2px;background:var(--line);border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.q{background:var(--tile);direction:rtl;font-size:clamp(7px,2.1vw,11px);line-height:1.2;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;min-width:0;overflow:hidden;padding:2px 1px}
+.q u{position:absolute;top:0;left:0;right:0;height:18%;text-decoration:none}
+.q small{color:var(--mute);font-size:.9em}
+.tk{display:flex;flex-wrap:wrap;gap:1px;justify-content:center}
+.tk i,.dot{display:inline-block;border-radius:50%;border:1px solid var(--panel)}
+.tk i{width:clamp(8px,2.5vw,13px);height:clamp(8px,2.5vw,13px)}
+.dot{width:12px;height:12px;margin-inline-end:6px}
+.mid{grid-area:2/2/8/8;background:var(--panel);direction:rtl;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;text-align:center;font-size:clamp(11px,3vw,15px)}
+.mid b{font-size:clamp(16px,5vw,26px)}
+.dice{font-size:clamp(28px,9vw,48px);line-height:1}
+.dice span{display:inline-block}
+.dice.rl span{animation:tm .7s ease-out}
+.dice.rl span+span{animation-delay:.06s}
+.tk i.hp{position:relative;z-index:2;animation:hp .26s ease-out;box-shadow:0 0 0 2px var(--ink)}
+@keyframes hp{0%{transform:translateY(0)}40%{transform:translateY(-9px) scale(1.3)}100%{transform:translateY(0) scale(1)}}
+@keyframes tm{0%{transform:translateY(0) rotate(0)}25%{transform:translateY(-16px) rotate(140deg)}55%{transform:translateY(0) rotate(300deg)}75%{transform:translateY(-6px) rotate(350deg)}100%{transform:translateY(0) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.dice.rl span,.tk i.hp{animation:none}}
+.pl{list-style:none;margin:0;padding:0}
+.pl li{display:flex;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
+.pl li span{margin-inline-start:auto;color:var(--mute)}
+.lg{font-size:14px;color:var(--mute);margin:8px 0 0}
+.q{cursor:pointer}
+.q:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.pp{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,28,26,.45)}
+.pp>div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;width:min(300px,100%)}
+.pp h3{margin:0 0 8px;font-weight:600}
+.pp p{display:flex;justify-content:space-between;gap:12px;margin:5px 0}
+.pp .st{height:8px;border-radius:4px;margin-bottom:10px}
+:root{--good:#4aa56d;--bad:#d0604f}
+#cx{position:fixed;inset:0;z-index:6;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(20,28,26,.4);cursor:pointer}
+#cx.on{display:flex}
+.cc{width:min(280px,86vw);background:var(--panel);border:4px solid;border-radius:18px;padding:22px 18px;text-align:center;animation:cin .65s cubic-bezier(.2,.9,.3,1.2)}
+.cc.gd{border-color:var(--good);color:var(--good)}
+.cc.bd{border-color:var(--bad);color:var(--bad)}
+.cc b{display:block;font-size:64px;line-height:1.15;font-weight:600}
+.cc small{display:block;font-size:15px}
+.cc p{margin:12px 0 0;color:var(--ink);font-size:18px}
+@keyframes cin{0%{transform:perspective(600px) translateY(60px) rotateY(90deg) scale(.7);opacity:0}100%{transform:perspective(600px) translateY(0) rotateY(0) scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.cc{animation:none}}
+#jx{position:fixed;inset:0;z-index:7;display:none;align-items:center;justify-content:center;background:rgba(20,28,26,.4);pointer-events:none}
+#jx.on{display:flex}
+.jc{background:var(--panel);border:3px solid var(--bad);border-radius:18px;padding:18px 28px 16px;text-align:center;animation:shk .35s .62s}
+.jc b{display:block;font-weight:600;font-size:18px}
+.jc small{color:var(--bad);font-size:20px;font-weight:600}
+.jb{position:relative;width:150px;height:170px;margin:0 auto 6px}
+.jb .pw{position:absolute;bottom:20px;left:50%;margin-left:-20px;width:40px;height:40px;border-radius:50%;border:3px solid var(--panel);box-shadow:0 0 0 2px var(--line)}
+.jb .cg{position:absolute;inset:0;width:100%;height:100%;color:var(--ink);animation:cdrop 1.25s both}
+@keyframes cdrop{0%{transform:translateY(-330px);opacity:0;animation-timing-function:ease-in}12%{opacity:1}50%{transform:translateY(0);animation-timing-function:ease-out}64%{transform:translateY(-18px);animation-timing-function:ease-in}78%{transform:translateY(0);animation-timing-function:ease-out}88%{transform:translateY(-5px);animation-timing-function:ease-in}100%{transform:translateY(0)}}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(prefers-reduced-motion:reduce){.jc,.jb .cg{animation:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="cx" aria-live="polite"></div>
+<div id="jx" aria-live="polite"></div>
+<script src="game.js"></script>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GC=['#9b6b4a','#d889a8','#e0a458','#d46a5e','#d9c85a','#4f6fb0'],C=['#d46a5e','#4f8fb0','#e0a458','#6fae7a','#a07ab8','#d889a8'];
+const pos=i=>i<=7?[7,7-i]:i<=14?[14-i,0]:i<=21?[0,i-14]:[i-21,7];
+let ref,me,token,es,name='',code='',g=null,want=0,local=0,bto,lastK=-1,sel=-1,lastC=-1,cto,cardAt=0,seen={},dp={},hop={},walkEnd=0,jv={},jto,jailAt=0;
+const mineP=p=>local?!p.b:p.id==me;
+function rollAnim(d){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const el=$('#dc');if(!el)return;el.classList.add('rl');let n=0;
+ const f=v=>String.fromCharCode(9855+v),iv=setInterval(()=>{const e=$('#dc');if(!e){clearInterval(iv);return}
+  const s=e.children;if(++n>8){clearInterval(iv);s[0].textContent=f(d[0]);s[1].textContent=f(d[1]);e.classList.remove('rl');return}
+  s[0].textContent=f(1+Math.random()*6|0);s[1].textContent=f(1+Math.random()*6|0)},80)}
+try{name=localStorage.getItem('nm')||''}catch(e){}
+acts.human=x=>{const v=($('#ln')||{value:''}).value.trim().slice(0,14);if(!v||x.pl.length>=6)return;x.pl.push({id:'L'+x.pl.length,n:v,c:x.pl.length,p:0,m:1500,j:0,o:0})};
+function msg(t){const m=$('#er');if(m)m.textContent=t}
+async function save(x){await ref.set(x)}
+async function post(u,b){let r;try{r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)})}catch(e){throw new Error('تعذّر الاتصال بالسيرفر')}
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'حصل خطأ');return j}
+function act(k){if(!g||!acts[k])return;
+ if(!local){post('/api/act',{code,pid:me,token,action:k}).catch(e=>msg(e.message));return}
+ const x=clone(g),lob=k=='start'||k=='bot'||k=='human';
+ if(lob?(x.host!=me||x.ph!='lobby'):(x.ph!='play'||!mineP(x.pl[x.t])))return;
+ acts[k](x);save(x)}
+function botStep(){if(!g||g.ph!='play')return;const x=clone(g),P=x.pl[x.t];if(!P.b)return;
+ if(!x.r)acts.roll(x);else if(x.pend!=null&&P.m>=S[x.pend][2]+150)acts.buy(x);else acts.end(x);save(x)}
+function startLocal(){name=$('#nm').value.trim().slice(0,14);if(!name)return msg('اكتب اسمك الأول');
+ try{localStorage.setItem('nm',name)}catch(e){}
+ if(es)es.close();local=1;lastK=-1;lastC=-1;seen={};dp={};hop={};hideCard();sel=-1;me='L';code='';ref={set:async x=>{g=clone(x);render()}};
+ g={ph:'lobby',host:'L',pl:[{id:'L',n:name,c:0,p:0,m:1500,j:0,o:0}],t:0,own:{},d:[1,1],r:0,pend:null,log:[],w:null};render()}
+function connect(){if(es)es.close();render();
+ es=new EventSource('/api/events?code='+encodeURIComponent(code)+'&pid='+encodeURIComponent(me)+'&token='+encodeURIComponent(token));
+ es.onmessage=e=>{g=JSON.parse(e.data);render()};
+ es.onerror=()=>{if(es.readyState==2){try{sessionStorage.removeItem('bh')}catch(x){}g=null;home();msg('الغرفة دي مش موجودة أو خلصت')}}}
+async function enter(create){
+ name=$('#nm').value.trim().slice(0,14);
+ const c=create?'':$('#cd').value.trim();
+ if(!name||(!create&&!c))return msg(create?'اكتب اسمك':'اكتب اسمك وكود الغرفة');
+ try{localStorage.setItem('nm',name)}catch(e){}
+ try{const r=await post('/api/join',{code:c,name,create});
+  code=r.code;me=r.pid;token=r.token;local=0;
+  try{sessionStorage.setItem('bh',JSON.stringify({code,me,token,name}))}catch(e){}
+  lastK=-1;lastC=-1;seen={};dp={};hop={};hideCard();sel=-1;want=1;connect()}
+ catch(e){msg(e.message||'تعذّر الدخول للغرفة')}}
+function home(){const on=1;app.innerHTML=`<div class="card"><h1>بنك الحظ</h1><p class="m">${on?'العب مع صحابك أونلاين، أو لوحدك ضد الروبوتات.':'العب لوحدك ضد الروبوتات، أو مع صحابك على نفس الجهاز. اللعب أونلاين محتاج حساب Claude.'}</p>
+<input id="nm" placeholder="اسمك" maxlength="14" value="${esc(name)}">${on?'<input id="cd" placeholder="كود الغرفة (لو داخل غرفة موجودة)" maxlength="6" dir="ltr"><button id="mk">ابدأ غرفة أونلاين</button><button id="jn" class="g">ادخل الغرفة</button>':''}
+<button id="lc"${on?' class="g"':''}>العب ضد الروبوتات</button><p id="er" class="m" role="alert"></p></div>`;
+ if(on){$('#mk').onclick=()=>enter(1);$('#jn').onclick=()=>enter(0)}
+ $('#lc').onclick=startLocal}
+function showJail(p){const el=$('#jx');if(!el)return;clearTimeout(jto);
+ el.innerHTML=`<div class="jc"><div class="jb"><i class="pw" style="background:${C[p.c]}"></i><svg class="cg" viewBox="0 0 150 170" aria-hidden="true"><g fill="currentColor"><rect x="6" y="6" width="138" height="14" rx="7"/><rect x="6" y="150" width="138" height="14" rx="7"/>${[22,46,70,94,118].map(x=>`<rect x="${x}" y="14" width="10" height="142" rx="5"/>`).join('')}</g></svg></div><b>${esc(p.n)}</b><small>اتسجن!</small></div>`;
+ el.className='on';jto=setTimeout(()=>{el.className=''},3200)}
+const at=p=>dp[p.id]!==undefined?dp[p.id]:p.p;
+function walk(p){const id=p.id,from=seen[id],to=p.p,n=(to-from+28)%28;
+ if(!n||n>15||(p.j&&to==7)){seen[id]=to;return}
+ dp[id]=from;walkEnd=Date.now()+800+n*260;
+ setTimeout(()=>{let k=0;const iv=setInterval(()=>{k++;dp[id]=(from+k)%28;hop[id]=1;
+  if(k>=n){clearInterval(iv);setTimeout(()=>{delete dp[id];delete hop[id];seen[id]=to;render()},260)}
+  render()},260)},800)}
+function showCard(c){const el=$('#cx');if(!el||!c)return;clearTimeout(cto);
+ el.innerHTML=`<div class="cc ${c.g?'gd':'bd'}"><small>${esc(c.w)} سحب كارت</small><b>حظ</b><small>${c.g?'حظ حلو':'حظ وحش'}</small><p>${esc(c.t)}</p></div>`;
+ el.className='on';cto=setTimeout(hideCard,5000)}
+function hideCard(){clearTimeout(cto);const el=$('#cx');if(el)el.className=''}
+function pop(i){const s=S[i],t=s[1],o=g.own[i];let r;
+ if(t=='p')r=[['سعر الشراء',s[2]],['الإيجار',s[2]/10],['الإيجار لو معاك المجموعة كلها',s[2]/5]];
+ else if(t=='s')r=[['سعر الشراء',s[2]],['الإيجار (محطة)',50],['الإيجار (محطتين)',100],['الإيجار (3 محطات)',150]];
+ else if(t=='u')r=[['سعر الشراء',s[2]],['الإيجار (واحدة)','الزهر × 10'],['الإيجار (الاتنين)','الزهر × 20']];
+ else r=[['',{g:'بتاخد 200 كل ما تعدّي من هنا',t:'بتدفع '+s[2],c:'بتسحب كارت حظ',j:'مجرد زيارة',f:'استراحة، مفيش حاجة بتحصل',x:'بتروح السجن'}[t]]];
+ if('psu'.includes(t))r.push(['المالك',o===undefined?'مفيش':esc(g.pl[o].n)]);
+ return`<div class="pp" data-x><div role="dialog" aria-label="${esc(s[0])}">${t=='p'?`<div class="st" style="background:${GC[s[3]]}"></div>`:''}<h3>${esc(s[0])}</h3>${r.map(([a,b])=>`<p>${a?`<span>${a}</span>`:''}<b>${b}</b></p>`).join('')}<button class="g" data-x>قفل</button></div></div>`}
+function render(){clearTimeout(bto);
+ if(!g){app.innerHTML='<div class="card"><p class="m">بنحمّل الغرفة…</p><p id="er" class="m"></p></div>';return}
+ const list=g.pl.map((p,i)=>`<li><i class="dot" style="background:${C[p.c]}"></i>${esc(p.n)}${g.ph!='lobby'?`<span>${p.o?'أفلس':(i==g.t&&g.ph=='play'?'دوره • ':'')+(p.j?'سجن • ':'')+p.m}</span>`:''}</li>`).join('');
+ if(g.ph=='lobby'){const h=g.host==me,f=g.pl.length<6;app.innerHTML=`<div class="card"><h2>${local?'لعبة على الجهاز ده':'غرفة '+code}</h2><p class="m">${local?'ضيف روبوتات، أو صحابك اللي هيلعبوا على نفس الجهاز.':'ابعت الكود ده لأصحابك عشان يدخلوا، أو ضيف روبوتات.'}</p><ul class="pl">${list}</ul>
+ ${h?`${local?`<input id="ln" placeholder="اسم لاعب تاني" maxlength="14"><button data-a="human" class="g" ${f?'':'disabled'}>أضف لاعب</button>`:''}<button data-a="bot" class="g" ${f?'':'disabled'}>أضف روبوت</button><button data-a="start" ${g.pl.length<2?'disabled':''}>ابدأ اللعبة</button>`:'<p class="m">مستنيين صاحب الغرفة يبدأ.</p>'}<p id="er" class="m" role="alert"></p></div>`;return}
+ const cur=g.pl[g.t],mine=mineP(cur),over=g.ph=='over',pe=g.pend;
+ g.pl.forEach(p=>{if(seen[p.id]===undefined)seen[p.id]=p.p;else if(seen[p.id]!==p.p&&dp[p.id]===undefined)walk(p)});
+ let tiles='';
+ S.forEach((s,i)=>{const[r,c]=pos(i),o=g.own[i],tk=g.pl.filter(p=>!p.o&&at(p)==i).map(p=>`<i${hop[p.id]?' class="hp"':''} style="background:${C[p.c]}"></i>`).join('');
+  tiles+=`<div class="q" data-q="${i}" role="button" tabindex="0" style="grid-area:${r+1}/${c+1}${o!==undefined?`;box-shadow:inset 0 -4px 0 ${C[g.pl[o].c]}`:''}">${s[1]=='p'?`<u style="background:${GC[s[3]]}"></u>`:''}${esc(s[0])}${s[2]&&'psu'.includes(s[1])?`<small>${s[2]}</small>`:''}<span class="tk">${tk}</span></div>`});
+ let st=over?'الفايز: '+esc(g.w):mine?(g.r?(pe!=null?'تشتري '+S[pe][0]+' بـ '+S[pe][2]+'؟':'خلّصت؟ كمّل دورك'):'دورك'):'دور '+esc(cur.n);
+ let bt='';if(mine&&!over){bt=!g.r?'<button data-a="roll">ارمي الزهر</button>':(pe!=null&&cur.m>=S[pe][2]?'<button data-a="buy">اشتري</button>':'')+`<button data-a="end" class="g">${pe!=null?'سيبها':'إنهاء الدور'}</button>`}
+ const dc=n=>String.fromCharCode(9855+n);
+ app.innerHTML=`<div class="b">${tiles}<div class="mid"><b>بنك الحظ</b><div class="dice" id="dc" aria-label="الزهر"><span>${dc(g.d[0])}</span> <span>${dc(g.d[1])}</span></div><div>${st}</div><div>${bt}</div></div></div>
+ <div class="card" style="margin-top:12px"><ul class="pl">${list}</ul><p id="er" class="m" role="alert"></p><div class="lg">${g.log.slice(-6).reverse().map(l=>'<div>'+esc(l)+'</div>').join('')}</div></div>${sel>=0?pop(sel):''}`;
+ {const k=g.k||0;if(lastK===-1)lastK=k;else if(k!==lastK){lastK=k;rollAnim(g.d)}}
+ {const n=g.cn||0;if(lastC===-1)lastC=n;else if(n!==lastC){lastC=n;const dl=Math.max(900,walkEnd-Date.now()+300);cardAt=Date.now()+dl;clearTimeout(cto);const c=g.cd;cto=setTimeout(()=>showCard(c),dl)}}
+ g.pl.forEach(p=>{if(jv[p.id]===undefined)jv[p.id]=p.j||0;else if(p.j&&!jv[p.id]){jv[p.id]=1;const dl=Math.max(900,walkEnd-Date.now()+300,cardAt+5300-Date.now());jailAt=Date.now()+dl;clearTimeout(jto);jto=setTimeout(()=>showJail(p),dl)}else jv[p.id]=p.j||0});
+ if(local&&g.ph=='play'&&cur.b)bto=setTimeout(botStep,Math.max(1000,cardAt+5500-Date.now(),walkEnd+700-Date.now(),jailAt+3400-Date.now()))}
+app.onclick=e=>{const a=e.target.closest('[data-a]');if(a)return act(a.dataset.a);
+ const x=e.target.closest('[data-x]');if(x&&(x.tagName=='BUTTON'||e.target==x)){sel=-1;return render()}
+ const q=e.target.closest('[data-q]');if(q&&g){sel=+q.dataset.q;render()}};
+$('#cx').onclick=hideCard;
+document.onkeydown=e=>{if(e.key=='Escape'&&sel>=0){sel=-1;render()}else if(e.key=='Enter'&&e.target.dataset&&e.target.dataset.q!==undefined){sel=+e.target.dataset.q;render()}};
+(()=>{try{const s=JSON.parse(sessionStorage.getItem('bh'));if(s&&s.code&&s.me&&s.token){code=s.code;me=s.me;token=s.token;name=s.name||name;want=1;connect();return}}catch(e){}
+ home()})();
+</script>
+</body>
+</html>
